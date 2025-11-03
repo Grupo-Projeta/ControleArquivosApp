@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:skia="clr-namespace:SkiaSharp.Extended.UI.Controls;assembly=SkiaSharp.Extended.UI"
+             x:Class="ControleArquivosApp.Views.UpdateLoadingPage"
+             BackgroundColor="{AppThemeBinding Light='White', Dark='Black'}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid VerticalOptions="Center" HorizontalOptions="Center" Padding="20">
+
+        <skia:SKLottieView
+                x:Name="Lottie"
+                Source="loading.json"
+                RepeatCount="-1"
+                IsAnimationEnabled="True"
+                HeightRequest="200"
+                WidthRequest="200" />
+
+
+        <Label Text="Atualizando..."
+               HorizontalOptions="Center"
+               VerticalOptions="End"
+               Margin="0,20,0,0"
+               FontSize="Medium"
+               TextColor="{AppThemeBinding Light='Black', Dark='White'}"
+               FontAttributes="Bold" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,288 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControleArquivosApp.MainPage"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop x:Name="MeuGradientStop1" Color="#000000" Offset="0.0" />
+            <GradientStop x:Name="MeuGradientStop2" Color="#212020" Offset="0.7" />
+            <GradientStop x:Name="MeuGradientStop3" Color="#4f4d4d" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32,28,32,32" Spacing="24" HorizontalOptions="Center" MaximumWidthRequest="1150">
+            <Frame
+                    Padding="40,38"
+                    Margin="0,0,0,24"
+                    CornerRadius="22"
+                    HasShadow="True"
+                    BackgroundColor="Transparent"
+                    MinimumWidthRequest="1050"      
+                    MaximumWidthRequest="1500">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <ContentView
+                                        x:Name="ThemeToggle"
+                                        WidthRequest="70"
+                                        HeightRequest="38"
+                                        HorizontalOptions="End"
+                                        VerticalOptions="Start">
+                        <Grid>
+                            <Frame
+                                        x:Name="ToggleBackground"
+                                        CornerRadius="19"
+                                        BackgroundColor="White"
+                                        HasShadow="False"
+                                        Padding="0"
+                                        HeightRequest="38"
+                                        WidthRequest="70"
+                                        IsClippedToBounds="True"/>
+                            <Frame
+                                        x:Name="ToggleCircle"
+                                        HeightRequest="38"
+                                        WidthRequest="38"
+                                        CornerRadius="19"
+                                        Padding="0"
+                                        BackgroundColor="Transparent"
+                                        BorderColor="White"
+                                        IsClippedToBounds="True"
+                                        TranslationX="0">
+                                <Image
+                                        x:Name="ToggleIcon"
+                                        Source="sun_icon.png" 
+                                        HeightRequest="24"
+                                        WidthRequest="24"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"/>
+                            </Frame>
+                            <!-- Área de toque -->
+                            <BoxView Color="Transparent"
+                                         HeightRequest="38"
+                                         WidthRequest="70"/>
+                        </Grid>
+                    </ContentView>
+
+
+                    <VerticalStackLayout Grid.Row="1" Spacing="32">
+                        <Grid ColumnSpacing="24" Padding="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Label
+                                    x:Name="Titulo"
+                                    Text="Controle de Arquivos - Planos Urbanos"
+                                    FontSize="38"
+                                    FontAttributes="Italic"
+                                    FontFamily="Segoe UI, Arial"
+                                    TextColor="{StaticResource White}"
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Center"
+                                    HorizontalTextAlignment="Center"
+                                    Margin="0,0,0,0"
+                                    Grid.Column="0" />
+
+                            <Image
+                                    x:Name="LogoImage"
+                                    HeightRequest="100"
+                                    Aspect="AspectFit"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center"
+                                    Grid.Column="1"
+                                    Margin="24,0,0,0" />
+                        </Grid>
+
+                        <!-- 1º GRID: RESPONSÁVEL + ARQUIVO -->
+                        <Grid ColumnSpacing="24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- RESPONSÁVEL -->
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label x:Name="TextResponsavel" Text="Responsável" FontAttributes="Bold" TextColor="{StaticResource White}" Margin="0,0,0,6"/>
+                                <Frame CornerRadius="14" Padding="0" HasShadow="False" BackgroundColor="{StaticResource Gray600}" HeightRequest="48">
+                                    <Entry x:Name="CampoResponsavel"
+                                               Text="{Binding Responsavel}"
+                                               BackgroundColor="Transparent"
+                                               TextColor="{StaticResource White}"
+                                               Placeholder="Digite o responsável"
+                                               VerticalOptions="Center"
+                                               HeightRequest="48"/>
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <!-- ARQUIVO -->
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label x:Name="TextArquivo" Text="Arquivo" FontAttributes="Bold" TextColor="{StaticResource White}" Margin="0,0,0,6"/>
+                                <Frame CornerRadius="14" Padding="0" HasShadow="False" BackgroundColor="{StaticResource Gray600}" HeightRequest="48">
+                                    <Picker x:Name="CampoArquivo"
+                                                ItemsSource="{Binding TipoArquivo}"
+                                                SelectedItem="{Binding OpcaoSelecionadaArquivo}"
+                                                BackgroundColor="Transparent"
+                                                TextColor="{StaticResource White}"
+                                                VerticalOptions="Center"
+                                                HeightRequest="48"/>
+                                </Frame>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- 2º GRID: FASE, DISCIPLINA, REVISÃO -->
+                        <Grid ColumnSpacing="24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="1.2*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- FASE -->
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label x:Name="TextFase" Text="Fase" FontAttributes="Bold" TextColor="{StaticResource White}" Margin="0,0,0,6"/>
+                                <Frame CornerRadius="14" Padding="0" HasShadow="False" BackgroundColor="{StaticResource Gray600}" HeightRequest="48">
+                                    <Picker x:Name="ListaFase"
+                                                ItemsSource="{Binding TipoFase}"
+                                                SelectedItem="{Binding OpcaoSelecionadaFase}"
+                                                BackgroundColor="Transparent"
+                                                TextColor="{StaticResource White}"
+                                                VerticalOptions="Center"
+                                                HeightRequest="48"/>
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <!-- DISCIPLINA -->
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label x:Name="TextDisciplina" Text="Disciplina" FontAttributes="Bold" TextColor="{StaticResource White}" Margin="0,0,0,6"/>
+                                <Frame CornerRadius="14" Padding="0" HasShadow="False" BackgroundColor="{StaticResource Gray600}" HeightRequest="48">
+                                    <Picker x:Name="ListaDisciplina"
+                                                ItemsSource="{Binding TiposDisciplinas}"
+                                                ItemDisplayBinding="{Binding DescricaoDisciplina}"
+                                                SelectedItem="{Binding OpcaoSelecionadaDisciplina}"
+                                                BackgroundColor="Transparent"
+                                                TextColor="{StaticResource White}"
+                                                VerticalOptions="Center"
+                                                HeightRequest="48"/>
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <!-- REVISÃO -->
+                            <VerticalStackLayout Grid.Column="2">
+                                <Label x:Name="TextRV" Text="Revisão/Versão" FontAttributes="Bold" TextColor="{StaticResource White}" Margin="0,0,0,6"/>
+                                <Frame CornerRadius="14" Padding="0" HasShadow="False" BackgroundColor="{StaticResource Gray600}" HeightRequest="48">
+                                    <Entry x:Name="CampoRV"
+                                               Text="{Binding NumeroVersao, Mode=TwoWay}"
+                                               Placeholder="00"
+                                               Keyboard="Numeric"
+                                               TextColor="White"
+                                               BackgroundColor="Transparent"
+                                               HeightRequest="48"/>
+                                </Frame>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- 3º GRID: TAREFA, QUANTIDADE DE ARQUIVO, DESCRIÇÃO -->
+                        <Grid ColumnSpacing="24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="1.2*" />
+                                <ColumnDefinition Width="2*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- TAREFA -->
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label x:Name="TextTarefa" Text="Tarefa" FontAttributes="Bold" TextColor="{StaticResource White}" Margin="0,0,0,6"/>
+                                <Frame CornerRadius="14" Padding="0" HasShadow="False" BackgroundColor="{StaticResource Gray600}" HeightRequest="48">
+                                    <Picker x:Name="ListaTarefa"
+                                                ItemsSource="{Binding Tarefas}"
+                                                ItemDisplayBinding="{Binding NomeTarefa}"
+                                                SelectedItem="{Binding OpcaoSelecionadaTarefa}"
+                                                BackgroundColor="Transparent"
+                                                TextColor="White"
+                                                VerticalOptions="Center"
+                                                HeightRequest="48"/>
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <!-- QUANTIDADE DE ARQUIVO -->
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label x:Name="TextQA" Text="Quantidade de Arquivo" FontAttributes="Bold" TextColor="{StaticResource White}" Margin="0,0,0,6"/>
+                                <Frame CornerRadius="14" Padding="0" HasShadow="False" BackgroundColor="{StaticResource Gray600}" HeightRequest="48">
+                                    <Entry x:Name="CampoQA"
+                                               Text="{Binding NumeroArquivo, Mode=TwoWay}"
+                                               Placeholder="00"
+                                               Keyboard="Numeric"
+                                               TextColor="White"
+                                               BackgroundColor="Transparent"
+                                               HeightRequest="48"/>
+                                </Frame>
+                            </VerticalStackLayout>
+
+                            <!-- DESCRIÇÃO -->
+                            <VerticalStackLayout Grid.Column="2">
+                                <Label x:Name="TextDescri" Text="Descrição (Opcional)" FontAttributes="Bold" TextColor="{StaticResource White}" Margin="0,0,0,6"/>
+                                <Frame CornerRadius="14" Padding="0" HasShadow="False" BackgroundColor="{StaticResource Gray600}" HeightRequest="48">
+                                    <Picker x:Name="ListaDescri"
+                                                ItemsSource="{Binding Descricoes}"
+                                                ItemDisplayBinding="{Binding NomeDescricao}"
+                                                SelectedItem="{Binding OpcaoSelecionadaDescricao}"
+                                                BackgroundColor="Transparent"
+                                                TextColor="White"
+                                                VerticalOptions="Center"
+                                                HeightRequest="48"/>
+                                </Frame>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- 4º GRID: BOTÕES DE SELEÇÃO DE ARQUIVO E PASTA -->
+                        <Grid ColumnSpacing="24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="ButtonArquivos"
+                                        Grid.Column="0"
+                                        Text="Selecionar Arquivos"
+                                        Clicked="OnSelecionarArquivosClicked"
+                                        BackgroundColor="{Binding CorBotaoSelecionar}"
+                                        TextColor="{Binding CorBotaoSelecionarTexto}"
+                                        CornerRadius="14"
+                                        HeightRequest="58"
+                                        FontSize="18"
+                                        Margin="0,0,8,0"/>
+                            <Button x:Name="ButtonPasta"
+                                        Grid.Column="1"
+                                        Text="Selecionar Pasta de Destino"
+                                        Clicked="OnSelecionarPastaClicked"
+                                        BackgroundColor="{Binding CorBotaoSelecionarPasta}"
+                                        TextColor="{Binding CorBotaoSelecionarPastaTexto}"
+                                        CornerRadius="14"
+                                        HeightRequest="58"
+                                        FontSize="18"
+                                        Margin="8,0,0,0"/>
+                        </Grid>
+
+
+                        <!-- 5º GRID: BOTÃO AVANÇAR -->
+                        <Grid>
+                            <Button Text="Renomear Arquivos"
+                                        Clicked="OnAvancarClicked"
+                                        BackgroundColor="{StaticResource Primary}"
+                                        TextColor="{StaticResource White}"
+                                        CornerRadius="14"
+                                        HeightRequest="58"
+                                        FontSize="20"
+                                        Margin="0,30,0,0"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Grid>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

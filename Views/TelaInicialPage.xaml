@@ -1,0 +1,190 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControleArquivosApp.Views.TelaInicialPage"
+             Title="Selecione o módulo"
+             BackgroundColor="Transparent"
+             NavigationPage.HasNavigationBar="False">
+
+    <!-- Fundo com gradiente (mantive seus x:Name) -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop x:Name="MeuGradientStop1" Offset="0.0" Color="#0D0D0D"/>
+            <GradientStop x:Name="MeuGradientStop2" Offset="0.5" Color="#1A1A1A"/>
+            <GradientStop x:Name="MeuGradientStop3" Offset="1.0" Color="#333333"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <AbsoluteLayout HorizontalOptions="FillAndExpand"
+                    VerticalOptions="FillAndExpand">
+
+        <!-- Marca d’água -->
+        <Image x:Name="HeroBackground"
+               Source="alvopretotranparente.png"
+               Aspect="AspectFit"
+               Opacity="0.20"
+               InputTransparent="True"
+               AbsoluteLayout.LayoutBounds="0.5,0.5,AutoSize,AutoSize"
+               AbsoluteLayout.LayoutFlags="PositionProportional" />
+
+        <!-- Vignette radial para dar foco ao centro -->
+        <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"
+              AbsoluteLayout.LayoutFlags="All"
+              InputTransparent="True">
+            <Grid.Background>
+                <RadialGradientBrush Center="0.5,0.5" Radius="0.85">
+                    <GradientStop Color="#00000000" Offset="0.0" />
+                    <GradientStop Color="#00000080" Offset="1.0" />
+                </RadialGradientBrush>
+            </Grid.Background>
+        </Grid>
+
+        <!-- CONTEÚDO -->
+        <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"
+              AbsoluteLayout.LayoutFlags="All"
+              Padding="32,16"
+              RowSpacing="18"
+              ColumnSpacing="0">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- topo -->
+                <RowDefinition Height="100"   />
+                <!-- respiro -->
+                <RowDefinition Height="Auto"/>
+                <!-- header -->
+                <RowDefinition Height="Auto"/>
+                <!-- subtítulo -->
+                <RowDefinition Height="Auto"/>
+                <!-- card botões -->
+                <RowDefinition Height="*"   />
+                <!-- respiro -->
+                <RowDefinition Height="Auto"/>
+                <!-- rodapé -->
+            </Grid.RowDefinitions>
+
+            <!-- Toggle do tema (mantido) -->
+            <ContentView x:Name="ThemeToggle"
+                         Grid.Row="0"
+                         HorizontalOptions="End"
+                         WidthRequest="70"
+                         HeightRequest="38"
+                         Margin="0,8,8,0">
+                <Grid>
+                    <Frame x:Name="ToggleBackground"
+                           CornerRadius="19"
+                           BackgroundColor="White"
+                           HasShadow="True"
+                           Padding="0"
+                           HeightRequest="38"
+                           WidthRequest="70" />
+                    <Frame x:Name="ToggleCircle"
+                           HeightRequest="38"
+                           WidthRequest="38"
+                           CornerRadius="19"
+                           Padding="0"
+                           BackgroundColor="Transparent"
+                           BorderColor="White"
+                           TranslationX="0">
+                        <Image x:Name="ToggleIcon"
+                               Source="sun_icon.png"
+                               HeightRequest="22"
+                               WidthRequest="22"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Frame>
+                </Grid>
+            </ContentView>
+
+            <!-- Header: Logo + Título -->
+            <Grid Grid.Row="2" ColumnSpacing="20" HorizontalOptions="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Image x:Name="LogoImage"
+                       Grid.Column="0"
+                       HeightRequest="200"
+                       WidthRequest="400"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="0,0,75,0"/>
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Spacing="6"
+                                     VerticalOptions="Center"
+                                     HorizontalOptions="Center">
+                    <Label x:Name="Titulo"
+                           Text="Controle de Arquivos"
+                           Style="{StaticResource EstiloTitulo}"
+                           Margin="75,0,0,0"/>
+                    <!-- Linha decorativa -->
+                    <BoxView HeightRequest="2"
+                             WidthRequest="300"
+                             HorizontalOptions="Center"
+                             Color="{StaticResource CorPrimaria}"
+                             CornerRadius="2" 
+                             Margin="100,0,0,0"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Subtítulo -->
+            <Label Grid.Row="3"
+                   x:Name="Subtitulo"
+                   Text="Selecione o tipo de projeto"
+                   Style="{StaticResource EstiloSubtitulo}"
+                   HorizontalOptions="Center"
+                   Margin="0,6,0,0"/>
+
+            <!-- “Glass card” com botões -->
+            <Frame Grid.Row="4"
+                   Padding="28"
+                   HasShadow="True"
+                   CornerRadius="18"
+                   BackgroundColor="{AppThemeBinding Light=#12FFFFFF, Dark=#12FFFFFF}"
+                   BorderColor="{AppThemeBinding Light=#33FFFFFF, Dark=#33FFFFFF}"
+                   WidthRequest="560"
+                   HorizontalOptions="Center">
+                <VerticalStackLayout Spacing="16">
+                    <Button Text="Edificações"
+                            Style="{StaticResource BotaoPrincipal}"
+                            Clicked="OnEdificacoesClicked"
+                            HeightRequest="52"
+                            CornerRadius="14" />
+                    <Button Text="Infraestrutura"
+                            Style="{StaticResource BotaoPrincipal}"
+                            Clicked="OnInfraestruturaClicked"
+                            HeightRequest="52"
+                            CornerRadius="14" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Rodapé -->
+            <Grid Grid.Row="6" Padding="6,0" ColumnSpacing="6" HorizontalOptions="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Label x:Name="RodapeEmpresa"
+                       Text="Grupo Projeta"
+                       FontSize="12"
+                       Opacity="0.75"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                <Label x:Name="RodapeSetor"
+                       Text="-  Engenharia Digital"
+                       FontSize="12"
+                       Opacity="0.75"
+                       Grid.Column="1"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                <Label x:Name="RodapeVersao"
+                       Grid.Column="2"
+                       Text="•  v1.0.1"
+                       FontSize="12"
+                       Opacity="0.6"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+            </Grid>
+        </Grid>
+    </AbsoluteLayout>
+</ContentPage>
